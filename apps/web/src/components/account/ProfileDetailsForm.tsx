@@ -10,7 +10,7 @@ import { ProfilePatch, ageFromDob, updateProfile } from '../../services/gym';
 import type { UserProfile } from '../../types';
 import { FOOD_TYPES, FoodType } from '../../config/food';
 
-export const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+export const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-', 'Bombay O+'];
 const PHONE = /^[6-9]\d{9}$/;
 const textarea =
   'w-full bg-black text-white placeholder-gym-muted/70 border border-gym-border rounded-xl p-3 text-sm font-body focus:outline-none focus:border-gym-primary';
