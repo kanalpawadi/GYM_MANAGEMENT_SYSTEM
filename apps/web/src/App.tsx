@@ -58,6 +58,7 @@ import { AdminRequests } from './pages/admin/AdminRequests';
 import { AttendanceScanner } from './pages/staff/AttendanceScanner';
 import { GymCheckIn } from './pages/member/GymCheckIn';
 import { DiwaliFireworks } from './components/festive/DiwaliCelebration';
+import { NewYearFireworks } from './components/festive/NewYearCelebration';
 import { MemberDetail } from './pages/staff/MemberDetail';
 import { InvoicePage } from './pages/InvoicePage';
 import { ReceiptPage } from './pages/ReceiptPage';
@@ -95,8 +96,9 @@ export const App: React.FC = () => {
         <AuthProvider>
           <ContentProvider>
           <BrowserRouter>
-            {/* Diwali fireworks over every page during the festival. */}
+            {/* Fireworks over every page during Diwali and New Year. */}
             <DiwaliFireworks />
+            <NewYearFireworks />
             <Routes>
               {/* MEMBER PORTAL PROTECTED ROUTES */}
               <Route

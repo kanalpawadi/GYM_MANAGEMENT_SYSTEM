@@ -20,6 +20,7 @@ import {
 } from '../../services/gym';
 import type { UserProfile } from '../../types';
 import { DiwaliCelebration } from '../../components/festive/DiwaliCelebration';
+import { NewYearCelebration } from '../../components/festive/NewYearCelebration';
 import { useAuth } from '../../context/AuthContext';
 import { FinanceGate, useMoney } from '../../components/security/FinancePin';
 
@@ -117,6 +118,7 @@ export const AdminDashboard: React.FC = () => {
         </div>
 
         <DiwaliCelebration name={profile?.full_name} />
+        <NewYearCelebration name={profile?.full_name} />
 
         {error && <div role="alert" className="bg-gym-danger/10 border border-gym-danger text-gym-danger p-3 rounded-xl text-sm">{error}</div>}
 
