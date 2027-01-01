@@ -37,6 +37,12 @@ Returns active certified trainers list.
 
 ## 2. Authenticated Member Endpoints
 
+### `GET /api/v1/push`
+The public key browsers need to allow phone notifications (`null` until set up).
+
+### `POST /api/v1/push/notice`
+Sends a notice the caller just posted to every phone that allowed notifications, once. Needs `Authorization: Bearer <Supabase access token>` of a trainer or staff member. Body: `{ "notice_id": "<uuid>" }`.
+
 ### `GET /api/v1/me` & `PATCH /api/v1/me`
 Retrieves or updates member profile details, emergency contact, and health notes.
 

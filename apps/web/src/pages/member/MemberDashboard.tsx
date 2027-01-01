@@ -8,6 +8,7 @@ import { NoticeBoard } from '../../components/notices/NoticeBoard';
 import { TodayPlanPopup } from '../../components/engagement/TodayPlanPopup';
 import { DiwaliCelebration } from '../../components/festive/DiwaliCelebration';
 import { NewYearCelebration } from '../../components/festive/NewYearCelebration';
+import { PhoneNotificationsCard } from '../../components/notices/PhoneNotifications';
 import { useAuth } from '../../context/AuthContext';
 import { AttendanceRow, Membership, attendanceStreak, currentMembership, daysLeft, listAttendance, listMemberships, localDay } from '../../services/gym';
 import { ProgressEntry, listProgress } from '../../services/portal';
@@ -66,6 +67,7 @@ export const MemberDashboard: React.FC = () => {
 
         <DiwaliCelebration name={profile?.full_name} />
         <NewYearCelebration name={profile?.full_name} />
+        <PhoneNotificationsCard />
 
         {error && <div role="alert" className="bg-gym-danger/10 border border-gym-danger text-gym-danger p-3 rounded-xl text-sm">{error}</div>}
 

@@ -36,8 +36,9 @@ Run each file in `supabase/migrations/` in the Supabase SQL editor, or with `sup
 19. `19_gym_qr_check_in.sql`: the trainer shows a check-in QR and members scan it (section 32).
 20. `20_freeze_and_food_type.sql`: freeze a member's account with a reason, and Pure Veg / Non-Veg / Veg + Egg diet plans (section 33).
 21. `21_login_attempts_and_finance_pin.sql`: sign-in locks for 15 minutes after 3 wrong passwords, and a security PIN hides money information (section 34).
+22. `22_phone_notifications.sql`: notices pop up on phones even when the website is closed (section 35).
 
-> **If you already set the database up with `supabase/schema_complete.sql`**, you only need to run `06` to `21`.
+> **If you already set the database up with `supabase/schema_complete.sql`**, you only need to run `06` to `22`.
 > Until `07` is run, the new screens show "This feature needs the latest database update".
 
 ## 3. Make yourself Super Admin
@@ -540,3 +541,26 @@ Run `21_login_attempts_and_finance_pin.sql` once in Supabase → SQL Editor.
 - Plan prices are not hidden (they are on the public website).
 
 > The PIN hides money on the screen. It does not stop someone who already has staff access from reading the data with technical tools.
+
+## 35. Phone notifications (like a food-delivery app)
+When a trainer or staff member posts a notice, it pops up on the phone of everyone who allowed notifications, even when the website is closed.
+
+### Set up once
+1. **Supabase → SQL Editor:** run `22_phone_notifications.sql`.
+2. **Vercel → API project → Settings → Environment Variables:** add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`. They are in `apps/api/.env` on the developer's computer, or make a new pair with `npx web-push generate-vapid-keys`.
+3. **Redeploy** the API project.
+4. **Check:** open `https://<your-api>/api/v1/push`. It shows a long `publicKey` (not `null`).
+
+Until this is done the website hides the option, and notices work as before.
+
+> Keep the same two keys. If they change, everyone has to allow notifications again. Never share the private key.
+
+### Each person allows it once
+- **Android and computer:** sign in, then press **Allow notifications** on the dashboard.
+- **iPhone (iOS 16.4 or newer):** in Safari tap **Share → Add to Home Screen**, open RV Fitness from the home screen, sign in and press **Allow notifications**.
+- Turn it off or on any time: the **bell → Phone notifications**.
+
+Nobody can be reached before they allow it. Signing out stops notifications on that phone; signing in again brings them back.
+
+### Sending one
+Open **Notices**, write the title and text, and press **Post Notice**. The page then says how many phones it was sent to. You get it on your own phone too, if you allowed it. Each notice is sent once; the phone shows the first 200 characters. Phones that are off get it if they come back within 24 hours.

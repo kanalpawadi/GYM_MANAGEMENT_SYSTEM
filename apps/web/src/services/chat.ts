@@ -132,17 +132,19 @@ export async function listNotices(limit = 50): Promise<Notice[]> {
   ) ?? []) as Notice[]);
 }
 
-export async function createNotice(authorId: string, input: NoticeInput): Promise<void> {
+/** Posts a notice and returns its id. */
+export async function createNotice(authorId: string, input: NoticeInput): Promise<string> {
   const title = input.title.trim();
   const body = input.body.trim();
   if (!title) throw new Error('Please add a title.');
   if (!body) throw new Error('Please write the notice.');
-  unwrap(
+  const rows = unwrap(
     await supabase
       .from('notices')
       .insert({ title, body, pinned: !!input.pinned, expires_on: input.expires_on || null, created_by: authorId })
       .select('id'),
-  );
+  ) as { id: string }[];
+  return rows[0].id;
 }
 
 export async function setNoticePinned(id: string, pinned: boolean): Promise<void> {

@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
+import { pausePushForSignOut } from '../services/push';
 import { UserProfile, UserRole } from '../types';
 import { demoProfiles, isDemoAuthEnabled } from './demoProfiles';
 import { STAFF_ROLES } from '../config/roles';
@@ -237,6 +238,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     setDemoRole(null);
     clearFinanceUnlock();
+    await pausePushForSignOut();
     await supabase.auth.signOut();
     latestUserId.current = null;
     setSession(null);
