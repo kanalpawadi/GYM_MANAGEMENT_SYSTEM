@@ -7,6 +7,7 @@ import { Button } from '../ui/Button';
 import { useAuth } from '../../context/AuthContext';
 import { ROLE_LABELS, roleRank } from '../../config/roles';
 import { Notice, createNotice, deleteNotice, isNoticeActive, listNotices, setNoticePinned, todayIST } from '../../services/chat';
+import { sendNoticeToPhones } from '../../services/push';
 
 const textarea =
   'w-full bg-black text-white placeholder-gym-muted/70 border border-gym-border rounded-xl p-3 text-sm font-body focus:outline-none focus:border-gym-primary';
@@ -30,6 +31,7 @@ export const NoticeBoard: React.FC<Props> = ({ compact = false, allHref }) => {
   const [pinned, setPinned] = useState(false);
   const [expires, setExpires] = useState('');
   const [posting, setPosting] = useState(false);
+  const [posted, setPosted] = useState('');
   const [busy, setBusy] = useState('');
 
   const rank = roleRank(profile?.role);
@@ -50,13 +52,21 @@ export const NoticeBoard: React.FC<Props> = ({ compact = false, allHref }) => {
     if (!profile) return;
     setPosting(true);
     setError('');
+    setPosted('');
     try {
-      await createNotice(profile.id, { title, body, pinned, expires_on: expires || null });
+      const id = await createNotice(profile.id, { title, body, pinned, expires_on: expires || null });
       setTitle('');
       setBody('');
       setPinned(false);
       setExpires('');
       await load();
+      // The notice is up either way; phones are extra.
+      try {
+        const sent = await sendNoticeToPhones(id);
+        setPosted(`Notice posted and sent to ${sent} ${sent === 1 ? 'phone' : 'phones'}.`);
+      } catch (err: any) {
+        setPosted(`Notice posted. Phone notifications were not sent: ${err.message}`);
+      }
     } catch (err: any) {
       setError(err.message || 'Could not post the notice');
     } finally {
@@ -127,10 +137,11 @@ export const NoticeBoard: React.FC<Props> = ({ compact = false, allHref }) => {
                 Pin to top
               </label>
             </div>
-            <p className="text-xs text-gym-muted">Everyone (members, trainers and staff) sees it and gets a notification.</p>
+            <p className="text-xs text-gym-muted">Everyone (members, trainers and staff) sees it in the app. It also pops up on the phone of everyone who allowed notifications.</p>
             <Button type="submit" variant="primary" isLoading={posting} className="sm:self-start">
               Post Notice
             </Button>
+            {posted && <p role="status" className="text-sm text-gym-success">{posted}</p>}
           </form>
         </Card>
       )}

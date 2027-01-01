@@ -48,6 +48,7 @@ The database, logins and photo storage are in **Supabase**, which is already set
    | `XAI_API_KEY` | your Grok API key from [console.x.ai](https://console.x.ai), for the member health assistant |
    | `XAI_MODEL` | optional, the Grok model to use (default `grok-3-mini`) |
    | `XAI_BASE_URL` | only for a **Groq** key (`gsk_…`): `https://api.groq.com/openai/v1`, with `XAI_MODEL` = `llama-3.3-70b-versatile` |
+   | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | for phone notifications, see [ADMIN-SETUP.md](ADMIN-SETUP.md) section 35 |
    | `RAZORPAY_WEBHOOK_SECRET` | only once Razorpay is set up (see Step 5) |
    | `RAZORPAY_KEY_ID` | only once Razorpay is set up |
 

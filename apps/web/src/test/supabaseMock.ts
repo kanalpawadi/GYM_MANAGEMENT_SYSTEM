@@ -310,6 +310,16 @@ export function resetSupabaseMock() {
       return ok(uid);
     }
     const staffOnly = () => ['receptionist', 'manager', 'owner', 'super_admin'].includes(table('profiles').find((p) => p.id === uid)?.role);
+    if (fn === 'save_push_subscription') {
+      if (!uid) return fail('Please sign in first');
+      state.tables.push_subscriptions = table('push_subscriptions').filter((s) => s.endpoint !== args.p_endpoint);
+      table('push_subscriptions').push({ user_id: uid, endpoint: args.p_endpoint, p256dh: args.p_p256dh, auth: args.p_auth });
+      return ok(null);
+    }
+    if (fn === 'delete_push_subscription') {
+      state.tables.push_subscriptions = table('push_subscriptions').filter((s) => s.endpoint !== args.p_endpoint || s.user_id !== uid);
+      return ok(null);
+    }
     if (fn === 'check_my_membership') return ok(state.membershipCheck);
     if (fn === 'run_membership_expiry') return ok(0);
     if (fn === 'cancel_payment') {

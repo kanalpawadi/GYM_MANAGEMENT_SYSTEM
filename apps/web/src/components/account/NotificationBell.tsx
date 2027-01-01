@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Bell, ChevronRight } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AppNotification, listNotifications, markNotificationsRead } from '../../services/gym';
+import { PhoneNotificationsSwitch } from '../notices/PhoneNotifications';
 
 /** The page a notification is about, in the panel the bell is shown in (member portal, trainer panel or admin). */
 export function notificationLink(type: string, pathname: string): string {
@@ -117,6 +118,7 @@ export const NotificationBell: React.FC = () => {
               ))}
             </ul>
           )}
+          <PhoneNotificationsSwitch />
         </div>
       )}
     </div>

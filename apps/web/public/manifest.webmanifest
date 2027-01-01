@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "RV Fitness, Narsobawadi",
+  "short_name": "RV Fitness",
+  "description": "Your RV Fitness membership, plans, check-in and gym notices.",
+  "start_url": "/login",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "/logo-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
